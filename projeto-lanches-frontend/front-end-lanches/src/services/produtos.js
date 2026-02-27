@@ -11,8 +11,16 @@ export async function getProdutos() {
         return response.data?.data ?? [];  
     }  
     return [];  
+
+
+
+
+
+
 }  
   
+
+
 /**  
  * Adiciona um produto (POST /produto)  
  * Espera receber { nome, descricao, valor }  
@@ -21,10 +29,12 @@ export async function adicionarProduto(produto) {
     const response = await api.post("/produto", produto);  
     
     // back retorna 201 quando cria  
-    if (response.status === 201) {  
-        return true;  
-    }  
-    return false;  
+    let r = "";
+    if(response.status === 201){
+        r = response.message
+    }
+    return r;
+
 }  
   
 /**  
@@ -33,10 +43,11 @@ export async function adicionarProduto(produto) {
 export async function editarProduto(id, produto) {  
     const response = await api.patch(`/produto/${id}`, produto);  
     
-    if (response.status === 200) {  
-        return true;  
-    }  
-    return false;  
+    let r = "";
+    if(response.status === 200){
+        r = response.message
+    }
+    return r;    
 }  
   
 /**  
@@ -45,8 +56,9 @@ export async function editarProduto(id, produto) {
 export async function excluirProduto(id) {  
     const response = await api.delete(`/produto/${id}`);  
     
-    if (response.status === 200) {  
-        return true;  
-    }  
-    return false;  
+    let r = "";
+    if(response.status === 200){
+        r = response.message
+    }
+    return r;
 }

@@ -36,7 +36,7 @@ const Produtos = () => {
       const lista = await getProdutos();  
       setProdutos(lista); // lista é array  
     } catch (error) {  
-      console.log("Erro ao carregar produtos:", error);  
+      alert("Erro ao carregar produtos:", error);  
       setProdutos([]); // garante que a tabela não quebre  
     }  
   };  
@@ -97,22 +97,24 @@ const Produtos = () => {
   
       if (modo === "add") {  
         const ok = await adicionarProduto(payload);  
-        if (!ok) {  
-          console.log("Não foi possível adicionar o produto");  
-          return;  
+        if (ok ==="") {  
+          alert("Não foi possível adicionar o produto");  
+          return false;  
         }  
+        alert("produto adicionado")
       } else {  
         // modo edit: precisa ter um produto selecionado  
         if (!produtoSelecionado?.id) {  
-          console.log("Nenhum produto selecionado para editar");  
+          alert("Nenhum produto selecionado para editar");  
           return;  
         }  
   
         const ok = await editarProduto(produtoSelecionado.id, payload);  
-        if (!ok) {  
-          console.log("Não foi possível editar o produto");  
-          return;  
-        }  
+        if (ok === "") {  
+          alert("Não foi possível editar o produto");  
+          return false; 
+        }
+        alert("Produto editado com sucesso")  
       }  
   
       // Depois de adicionar/editar, recarregamos do backend (mais simples e confiável)  
@@ -120,10 +122,23 @@ const Produtos = () => {
   
       fecharModal();  
     } catch (e) {  
-      console.log("Erro ao salvar:", e);  
+      alert("Erro ao salvar:", e);  
     }  
   };  
  
+  const remover = async (id) => {
+    try {
+      const excluido = await excluirProduto(id);
+      if (excluido === ""){
+        alert("Erro ao excluir produto")
+        return false;
+      }
+      alert("Produto excluído com sucesso");
+
+      carregarProdutos();
+    } catch{error}
+  }
+
 
   return (
    <div className="container">  
@@ -156,8 +171,9 @@ const Produtos = () => {
                 <button className="btn btn-primary" onClick={() => abrirModalEditar(p)}>  
                   Editar  
                 </button>  
+
                 &nbsp;  
-                <button className="btn btn-danger" onClick={{}}>  
+                <button className="btn btn-danger" onClick={()=> remover(p.id)}>
                   Excluir  
                 </button>  
               </td>  

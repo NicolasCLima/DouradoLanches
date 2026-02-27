@@ -45,7 +45,7 @@ const deletarProduto = async (req, res) => {
 // criar funcao adicionar
 const adicionarProduto = async (req, res) => {
     try {
-		const [resultado] = await db.query("INSERT INTO produto (nome, descricao, valor) VALUES (?, ?, ?)", [req.body.nome, req.body.descricao, req.body.valor]);
+		const [resultado] = await db.query("INSERT INTO produto (nome, descricao, valor, ativo) VALUES (?, ?, ?, ?)", [req.body.nome, req.body.descricao, req.body.valor, 1]);
 
 		if(resultado.affectedRows === 0) {
 			return res.status(404).json({ message: "Nenhum produto adicionado" });
